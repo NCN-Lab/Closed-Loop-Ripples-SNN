@@ -242,7 +242,7 @@ If you use this code, please cite:
 
 ## License
 
-GPL — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
 
 ## Contact
