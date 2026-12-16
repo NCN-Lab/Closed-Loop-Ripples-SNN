@@ -1,0 +1,37 @@
+# Tested with Python 3.12, torch 2.10, snntorch 0.9.4, numpy 1.26, scikit-learn 1.8.
+# Install with:  pip install -r requirements.txt
+# (install the torch build that matches your machine first if you want a GPU for training:
+#  https://pytorch.org/get-started/locally/)
+
+# Core
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+
+# SNN / training
+torch
+snntorch
+scikit-learn      # train / test split (train_net/create_dataset/dataset.py)
+pyemd             # histogram distances in train_net/create_dataset/utils.py
+
+# Notebooks
+jupyter
+
+# Optional: energy benchmark (train_net/validation/test_energy/eval_energy.py)
+codecarbon
+
+# Optional: closed-loop (real-time) pipeline, closed-loop/
+pyzmq
+pyserial
+plotly
+open-ephys-python-tools
+
+# Closed-loop SpiNNaker backend (closed-loop/*.py, spinnaker/,) closed-loop/run_with_*/*.py):
+# pyNN + sPyNNaker are NOT plain pip installs. Follow the official install guide at
+# https://spinnakermanchester.github.io/ to set up the SpiNNaker toolchain before
+# using anything under closed-loop/. Everything else in this repo (train_net/,
+# predict/, read_data/) does not need SpiNNaker.
+# This toolbox was tested for sPyNNaker version 7.3.0. It should still work with other versions,
+# but this is the version we used for development and testing.
