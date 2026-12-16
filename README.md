@@ -1,11 +1,13 @@
 # Ripples-SNN
 
-Code accompanying the paper
-*"[Low-latency neuromorphic closed-loop control of hippocampal ripples in vivo](https://doi.org/10.64898/2026.07.09.737518)"*
-(bioRxiv, 2026) by Pedro Félix, Maria-Teresa Jurado-Parras, Joel Freitas,
-João Ventura, Liset M. de la Prida, and Paulo Aguiar, on detecting
-hippocampal ripples in local field potential (LFP) recordings with Spiking
-Neural Networks (SNNs).
+Code accompanying the paper  
+> *"Low-latency neuromorphic closed-loop control of hippocampal ripples in vivo"*,  
+> Pedro Félix, Maria-Teresa Jurado-Parras, Joel Freitas, João Ventura, Liset M. de la Prida, and Paulo Aguiar*,  
+> bioRxiv, 2026 (https://doi.org/10.64898/2026.07.09.737518)  
+> *contact: pauloaguiar@i3s.up.pt
+
+on detecting hippocampal ripples in local field potential (LFP) recordings with Spiking Neural Networks (SNNs).  
+
 
 The LFP is band-passed (100–250 Hz) and encoded into UP/DOWN spikes; a small SNN (2 → 24 → 16 → 1
 second-order LIF neurons) fires when a ripple starts. The same network runs offline in PyTorch/snntorch and in
@@ -238,8 +240,11 @@ If you use this code, please cite:
 }
 ```
 
-The training data are from the Liset M. de la Prida lab (figshare cnn-ripple-data, CC BY 4.0).
-
 ## License
 
-MIT — see [LICENSE](LICENSE).
+GPL — see [LICENSE](LICENSE).
+
+
+## Contact
+For questions and/or bugs, please contact Paulo Aguiar pauloaguiar@i3s.up.pt
+
