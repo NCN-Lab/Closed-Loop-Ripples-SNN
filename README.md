@@ -30,7 +30,7 @@ maintains its ripple detection abilities (hardware needed),
 It is a research codebase, not an installable package: clone it and run the notebooks / scripts directly.
 
 ```
-data/          datasets (git-ignored) + the figshare download script
+data/          datasets (git-ignored) + the Zenodo and figshare download scripts
 read_data/     readers for the three data formats, annotations, spike encoding   -> 01_read_data.ipynb
 train_net/
   create_dataset/   spike-encode, window and split the training data              -> 02_build_dataset.ipynb
@@ -60,7 +60,7 @@ Both datasets go into `data/` by default, but a custom path may also be set to w
 
 | dataset | used for | where | how |
 |---|---|---|---|
-| **Zenodo SWR dataset** — 2 sessions (1 PV-Cre mouse, 10 min each, without and with light stimulation, 32-channel probe, 30 kHz) recorded during the closed-loop experiments: raw Open Ephys data, manual ripple annotations and the online SNN detections | reading, inference, validation (notebooks 01, 04, 05) | `data/Zenodo_SWR_dataset/` | download from Zenodo: `<ZENODO_DOI>` and unzip |
+| **Zenodo SWR dataset** — 2 sessions (1 PV-Cre mouse, 10 min each, without and with light stimulation, 32-channel probe, 30 kHz) recorded during the closed-loop experiments: raw Open Ephys data, manual ripple annotations and the online SNN detections | reading, inference, validation (notebooks 01, 04, 05) | `data/Zenodo_SWR_dataset/` | `python data/download_zenodo_data.py` ([doi:10.5281/zenodo.25284226](https://doi.org/10.5281/zenodo.25284226), CC BY 4.0, ~2.1 GB zip, ~2.7 GB unpacked) |
 | **Liset-lab cnn-ripple data** — 4 sessions of the [figshare cnn-ripple-data](https://figshare.com/projects/cnn-ripple-data/117897) project (CC BY 4.0, ~2.5 GB) | training (notebooks 02, 03) | `data/training_data/` | `python data/download_liset_data.py` |
 
 Expected layouts:
@@ -78,7 +78,8 @@ data/Zenodo_SWR_dataset/                     data/training_data/
 
 ## Quickstart
 
-1. Install the requirements and put the Zenodo dataset in `data/Zenodo_SWR_dataset/`.
+1. Install the requirements and download the Zenodo dataset into `data/Zenodo_SWR_dataset/` with
+   `python data/download_zenodo_data.py`.
 2. Start Jupyter from the repository root (`jupyter lab`) and run **`read_data/01_read_data.ipynb`**.
 
 If it runs to the end — it loads a session, plots it with the annotated ripples and the online detections, and
@@ -111,6 +112,7 @@ original pipeline and is seeded, so retraining gives networks comparable to, not
 
 | command | does |
 |---|---|
+| `python data/download_zenodo_data.py [--list] [--dest DIR] [--keep-zip]` | download and unpack the Zenodo SWR dataset |
 | `python data/download_liset_data.py [--list] [--sessions Dlx1 ...]` | download the figshare training sessions |
 | `python predict/main.py --session <s> [--reader zenodo\|liset\|openephys] [--channel N] [--seconds T] [--model best_net_2_SEED1] [--out DIR] [--plot START END]` | run a network on one session and print TP / FP / FN, precision, recall, latency |
 | `python train_net/create_dataset/make_spikified_data.py`, `calc_ripple_power_top.py`, `make_windows.py` | the dataset steps of notebook 02 on `data/training_data` |
